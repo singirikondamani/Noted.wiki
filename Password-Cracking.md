@@ -30,3 +30,15 @@ To check the list and format run → `john --list=formats`
 ## Hashcat password Attacks:
 1. Uses Hashcat to crack NTLM hashes using a specified wordlist - `hashcat -m 1000 dumpedhashes.txt /usr/share/wordlists/rockyou.txt`
 1. Uses Hashcat to attempt to crack a single NTLM hash and display the results in the terminal output -` hashcat -m 1000 64f12cddaa88057e06a81b54e73b949b /usr/share/wordlists/rockyou.txt --show`
+
+## Crack or audit the password of the server present in <Domain> network for other users can be done using tool: **L0thCrack (Windows Tool)**
+### Method:
+* Step 1: Go to the system hacking folder Find the L0thCrack folder and install the .exe file 
+* Step 2: Open the L0THCrack tool, click on the password Auditing Wizard 
+* Step 3: Select windows 
+* Step 4: Select the Remote Machine 
+* Step 5: Select “Use Specific Credential”  Enter the user name and password provide 
+* Step 6: Select the Run Job Immediately' allow the output cvs 
+* Step 7: POP-up shows the Cracked password of all the users.
+![image](https://github.com/user-attachments/assets/427e7ff9-e44c-44ab-90f0-89e7b1c28b79)
+
