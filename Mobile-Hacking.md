@@ -1,4 +1,4 @@
-## Mobile Hacking using the** PhoneSploit**
+## Mobile Hacking using the **PhoneSploit**
 ### Step 1: Prepare Parrot Security Machine:
 * Reboot Android Machine if Necessary:Navigate:Commands icon → Power → Reset/Reboot
 * Open Terminal: Click the MATE Terminal icon on the Desktop.
