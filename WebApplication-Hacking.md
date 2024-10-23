@@ -62,3 +62,5 @@ IDOR stands for Insecure Direct Object Reference and is a type of access control
 * medium place in url = : file:///etc/passwd
 ## XXS DOM
 * XSS DOM <script>alert(document.cookie)</script>
+* tool used for testing : PwnXSS - python3 pwnxss.py -u http://testphp.vulnweb.com
+* it will show the possible command copy and past in browser url to execute the xss : 
