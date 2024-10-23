@@ -36,3 +36,22 @@ why: Subdomain enumeration is the process of finding valid subdomains for a doma
 * Try to change the Plain Text cookie weather get access or for example Set-Cookie: logged_in=true; Max-Age=3600; Path=/,  Set-Cookie: admin=false; Max-Age=3600; Path=/ if there is anything like that try to change and see what is the results.
 * Hash sometime the cookie come in hash, we can see the value using the [hash](https://crackstation.net/)
 * Encoding Encoding is similar to hashing which can reversible easily. 
+
+## IDOR 
+IDOR stands for Insecure Direct Object Reference and is a type of access control vulnerability
+1. Identify the URL where they used the id= or any account related staff and try to change and check arround weather the website has IDOR vulnerable or not
+1. Finding IDORs in Encoded IDs and decode and try the access 
+1. Finding IDORs in Hashed IDs commonly used is MD5
+1.  Finding IDORs in Unpredictable IDs: If the Id cannot be detected using the above methods, an excellent method of IDOR detection is to create two accounts and swap the Id numbers between them.
+
+## File Inclusion
+1. Path Traversal: This attacking can perform by using the tool **dot-dot-slash** 
+1. Manual can exploit this vulnerability by: `http://webapp.thm/get.php?file=../../../../etc/passwd` (used 4 ../)
+1. while performing the the black box local file inclusion attack remember that at first give some invalid input based on error message try to craft the payload and try injection attack but when your try it try to add the %00 at the end for ignore the .php `../../../../etc/passwd%00`.
+1. Sometimes, filters block specific keywords like /etc/passwd. You can bypass this with Current Directory Trick: Adding /.. or /. to confuse the filter or `....//....//....//etc/passwd`
+1. Try it from url if the website block or filter, and error message is the friend to exploit this.
+1. Remote File Inclusion - RFI 
+
+
+
+![image](https://github.com/user-attachments/assets/4cd200e5-c097-4c0f-8801-c45e0cd395b5)
