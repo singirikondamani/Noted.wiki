@@ -36,4 +36,15 @@ This process is exploiting Nmap's scripting engine to run a custom Lua script th
 * Copy the key in local or attacker machine as `nano id_rsa` 
 * Give the file permission `chmod 600 id_rsa` 
 * now try to access the remote system with `ssh root@0.0.0.0 -P 50706 -i id_rsa`.
- 
+**TIP: If you have access to change the authorized_key file in ssh can add public key of hacker to to autjorized_key file and login with hacker private key to server. 
+
+## Method 8: Root Gain access
+* Identify the password of the root using in the the var/www/html folder run - `cd var/www/html`
+* Identify any file content the password by running - `ls`
+* or run - `grep -nr "db-user"`
+* Observer the output and get the password from any db config file.
+
+## Method 8: Root Gain access
+* Automate the process by : [Linenu](https://github.com/rebootuser/LinEnum )
+* and : [Linpass](https://github.com/peass-ng/PEASS-ng/blob/master/linPEAS/README.md)
+* From these tools able to find the CVE and later go to the exploit DB find and run those scripts to pass the exam
