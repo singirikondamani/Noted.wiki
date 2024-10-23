@@ -9,6 +9,7 @@
 * **Robot.txt**: file used for web crawling and developer tell the browser which page need to restricted and allowed pentesters can identify which pages are access and not `view file: http://www.hfhf.com/robot.txt`
 * **Manual Discovery**: - Sitemap.xml file gives a list of every file the website owner wishes to be listed on a search engine, These can sometimes contain areas of the website that are a bit more difficult to navigate to or even list some old webpages that the current site no longer uses but are still working behind the scenes. `view file: http://www.hfhf.com/sitemap.xml`
 * **Manual Discovery - HTTP Headers**: Sensitive information from HTTP headers request and responses `View by using: CURL -I url`, `Burp suite` other tools
+
 * **Wappalyzer Tool**: which identify what technologies a website uses, such as frameworks, Content Management Systems (CMS), payment processors and much more.
 * **Wayback Machine**: to get the older website versions
 * **Automated Discovery** : ffuf, dirb, Gobuster 
@@ -27,3 +28,11 @@ why: Subdomain enumeration is the process of finding valid subdomains for a doma
 1. **Automation Using Sublist3r**: `./sublist3r.py -d acmeitsupport.thm`
 1. **Virtual Hosts**: This is to find subdomains that aren’t publicly visible by using wordlists and adjusting the Host header to see if you can get any responses from the server about hidden subdomain using the ffuf tool- `ffuf -w /usr/share/wordlists/SecLists/Discovery/DNS/namelist.txt -H "Host: FUZZ.acmeitsupport.thm" -u http://10.10.203.8 -mc 200 -fs {size}` (-mc filter by status code, -fs filter by packet size reduce noise)
 
+## Authentication Bypass
+1. **Username Enumeration**: `ffuf -w /usr/share/wordlists/SecLists/Usernames/Names/names.txt -X POST -d "username=FUZZ&email=x&password=x&cpassword=x" -H "Content-Type: application/x-www-form-urlencoded" -u http://10.10.16.240/customers/signup -mr "username already exists"` (-mr is string to capture).
+1. **Username and password Enumeration**: `ffuf -w valid_usernames.txt:W1,/usr/share/wordlists/SecLists/Passwords/Common-Credentials/10-million-password-list-top-100.txt:W2 -X POST -d "username=W1&password=W2" -H "Content-Type: application/x-www-form-urlencoded" -u http://10.10.16.240/customers/login -fc 200`
+1. **Logic Flaw for unauthorized access**: when the developer use the $request in code which means GET and POST can be send at a time where can able to modify the request in reset page to receive the victim password reset link.
+1. **Cookie Tampering** : 
+* Try to change the Plain Text cookie weather get access or for example Set-Cookie: logged_in=true; Max-Age=3600; Path=/,  Set-Cookie: admin=false; Max-Age=3600; Path=/ if there is anything like that try to change and see what is the results.
+* Hash sometime the cookie come in hash, we can see the value using the [hash](https://crackstation.net/)
+* Encoding Encoding is similar to hashing which can reversible easily. 
