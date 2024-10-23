@@ -1,0 +1,29 @@
+1. Use Gobuster To Find Hidden Website Pages: `gobuster -u http://fakebank.thm -w wordlist.txt dir`
+## Source code review:
+2. To view the source code of the website can use the - `view-source:http://www.gsg.com` in browser to get the source code.
+3. To find the weather the website is open the directory listing - `/assets` adding end of the url 
+## Developer Tools Inspect
+* There are like debugging option source code and network tap can see the server request and response 
+## Content Discovery in the website
+* Content can be many things, a file, video, picture, backup, a website feature, When we talk about content discovery, we're not talking about the obvious things we can see on a website; it's the things that aren't immediately presented to us and that weren't always intended for public access, This content could be, for example, pages or portals intended for staff usage, older versions of the website, backup files, configuration files, administration panels, etc.
+* **Robot.txt**: file used for web crawling and developer tell the browser which page need to restricted and allowed pentesters can identify which pages are access and not `view file: http://www.hfhf.com/robot.txt`
+* **Manual Discovery**: - Sitemap.xml file gives a list of every file the website owner wishes to be listed on a search engine, These can sometimes contain areas of the website that are a bit more difficult to navigate to or even list some old webpages that the current site no longer uses but are still working behind the scenes. `view file: http://www.hfhf.com/sitemap.xml`
+* **Manual Discovery - HTTP Headers**: Sensitive information from HTTP headers request and responses `View by using: CURL -I url`, `Burp suite` other tools
+* **Wappalyzer Tool**: which identify what technologies a website uses, such as frameworks, Content Management Systems (CMS), payment processors and much more.
+* **Wayback Machine**: to get the older website versions
+* **Automated Discovery** : ffuf, dirb, Gobuster 
+1. `ffuf -w /usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt -u http://10.10.248.83/FUZZ`
+1. `dirb http://10.10.248.83/ /usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt`
+1. `gobuster dir --url http://10.10.248.83/ -w /usr/share/wordlists/SecLists/Discovery/Web-Content/common.txt`
+
+## Subdomain Enumeration
+why: Subdomain enumeration is the process of finding valid subdomains for a domain, but why do we do this? We do this to expand our attack surface to try and discover more potential points of vulnerability.
+
+### Three different subdomain enumeration methods: 
+**Brute Force**, **OSINT (Open-Source Intelligence)** and **Virtual Host**.
+1. **SSL/TLS Certificates**: We can use this service to our advantage to discover subdomains belonging to a domain, sites like [https://crt.sh](http://crt.sh/) and https://ui.ctsearch.entrust.com/ui/ctsearchui offer a searchable database of certificates that shows current and historical results.
+1. **Search Engines**: Go to [Google](https://www.google.com/) and use the search term `site:*.tryhackme.com -site:www.tryhackme.com`, which should reveal a subdomain for tryhackme.com.
+1. **Bruteforce DNS**:  we are using a tool called dnsrecon to perform this:`dnsrecon -t brt -d acmeitsupport.thm` (-t for tool , brt type of enumeration like std: Performs a standard DNS query, brt: Brute forces subdomain, rvl: Reverse lookup of a given IP range, srv: Query for SRV (Service) records, axfr, tld: Tries to locate a DNS Top-Level Domain (TLD))
+1. **Automation Using Sublist3r**: `./sublist3r.py -d acmeitsupport.thm`
+1. **Virtual Hosts**: This is to find subdomains that aren’t publicly visible by using wordlists and adjusting the Host header to see if you can get any responses from the server about hidden subdomain using the ffuf tool- `ffuf -w /usr/share/wordlists/SecLists/Discovery/DNS/namelist.txt -H "Host: FUZZ.acmeitsupport.thm" -u http://10.10.203.8 -mc 200 -fs {size}` (-mc filter by status code, -fs filter by packet size reduce noise)
+
