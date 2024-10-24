@@ -5,3 +5,6 @@
 1. [Notes2](https://drive.google.com/file/d/1ZNZeoc4j0zl9cIxVZSYKXmCoRgZ3qABf/view?usp=drive_link)
 1. [Another simple resource ](https://github.com/dhabaleshwar/CEHPractical/blob/main/Everything%20You%20Need.md)
 1. [Lastminute round up](https://github.com/infovault-Ytube/CEH-Practical-Notes)
+
+
+Top pc sc qc afunix to find the services running
