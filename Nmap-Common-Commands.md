@@ -12,4 +12,5 @@
 1. Identify the NFS service enable  → `nmap -T4 -p- <0.0..0>`, `nmap -T4 -p2049 <0.0.0.0>`, `nmap -T4 -A <0.0.0.0/24>`
 1. Identify the SMTP service  → `nmap -T4 -p- -sV <0.0.0.0/24>`, `nmap -T4 -p 25 <0.0.0.0/24>`, `nmap -T4 -sV  <0.0.0.0/24>`
 1. Identify the SMB enumeration check weather the message signing feature enable or not  → `nmap -sV -T4 -A <0.0.0.0>`
-1. netdiscover -r 0.0.0.0/24 Alive Host suing ARP
+1. sudo netdiscover -r 192.168.1.0/24 -s 500
+ Alive Host suing ARP
